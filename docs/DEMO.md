@@ -4,7 +4,7 @@ Three pieces of demo media exist: the recorded current Live / Hy3 staged-browser
 
 ## 1. Current demo — recorded Live / Hy3 staged-browser review
 
-[`docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4`](assets/browser/codex-hy3-staged-browser-live-demo.mp4) (approximately 42 seconds) is one real Live / Hy3 execution of the current workflow: staged Git change → browser inputs automatically populated → Hy3 semantic review → local schema validation → local evidence verification → Markdown/JSON report.
+[`docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4`](assets/browser/codex-hy3-staged-browser-live-demo.mp4) is a 41-second recording of one real Live / Hy3 execution of the current workflow: staged Git change → browser inputs automatically populated → Hy3 semantic review → local schema validation → local evidence verification → Markdown/JSON report.
 
 The recording demonstrates:
 
