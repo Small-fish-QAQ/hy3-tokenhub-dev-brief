@@ -2,15 +2,29 @@
 
 **Does the staged implementation satisfy the written specification?**
 
-Codex modifies code → a human stages the intended diff → the repository workflow invokes Hy3 → local code validates the structured result and every cited location → Markdown and JSON report **READY**, **NOT READY**, or **NEEDS INFORMATION** with requirement coverage, P0–P3 findings, missing tests, uncertainties, and verifiable provenance.
+Codex or another developer tool modifies code → a human chooses and stages the intended diff → the staged-browser workflow automatically loads the specification and Git diff → Hy3 performs the semantic review → local code validates the structured result and every cited location → Markdown and JSON report **READY**, **NOT READY**, or **NEEDS INFORMATION** with requirement coverage, P0–P3 findings, missing tests, uncertainties, and verifiable provenance.
 
-The reusable review engine is a standalone CLI. Its primary issue-2 workflow is invoked by Codex CLI after a developer stages a change. It is not a native Codex extension and never edits source files or Git state.
+The reviewer supports both report-oriented CLI use and a loopback-only staged-browser workflow. It never edits source files, stages changes, commits, resets, or otherwise mutates Git state.
+
+## Live / Hy3 staged-browser demo
+
+https://github.com/user-attachments/assets/838a0cbc-2159-4569-b090-426e2c621d75
+
+[Open the repository-tracked 41-second MP4](docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4)
+
+This real Live / Hy3 run starts from:
+
+`hy3-review-staged --spec examples/spec.md`
+
+It automatically reads the selected specification and staged Git diff, opens the loopback browser console with both inputs preloaded, and performs a real Hy3 semantic review. The demonstrated run returns **NOT READY** with requirement-level coverage, verified specification and diff citations, implementation and test findings, missing boundary and invalid-input tests, and Live / Hy3 execution provenance. Local schema validation and evidence validation both pass, and the validated result can be downloaded as Markdown or JSON.
+
+Live model output may vary between runs, so exact coverage counts, finding counts, missing-test counts, and severity distribution are not fixed claims.
+
+### Deterministic Offline / Fake preview
 
 ![Offline browser review showing NOT READY, requirement coverage, evidence, and validation](docs/assets/browser/review-console-1440x900.png)
 
-_Real local Chrome capture at 1440×900 using the deterministic **OFFLINE / FAKE** provider._
-
-**▶ [Watch the 41-second Live / Hy3 staged-browser demo (MP4)](docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4)** — the current workflow in one real Live / Hy3 run: staged Git change → browser inputs automatically populated → Hy3 semantic review → local schema validation → local evidence verification → Markdown/JSON report. The recording starts from `hy3-review-staged --spec examples/spec.md`, opens the console with the staged specification and diff already preloaded in Live / Hy3 mode, produces **NOT READY** with requirement coverage, verified citations, findings, and missing tests, and ends on the provenance panel: live mode, `hy3` model, streaming enabled, schema validation passed, evidence validation passed, SHA-256 input hashes.
+_Real local Chrome capture at 1440×900 using the deterministic **OFFLINE / FAKE** provider. This screenshot demonstrates the reproducible local validation and rendering path; it is not a real Hy3 call._
 
 ## Recommended real workflow: staged browser review
 
@@ -37,7 +51,7 @@ Inside this checkout the equivalent development form is:
 npm run review:staged:web -- --spec examples/spec.md
 ```
 
-Without linking, another repository can still be reviewed through npm's `--prefix` (the reviewed repository is the one containing the directory where you invoke the command):
+Without linking, another repository can still be reviewed through npm's `--prefix` option. The reviewed repository is the one containing the directory where the command is invoked:
 
 ```powershell
 npm run --prefix <showcase-checkout> review:staged:web -- --spec examples/spec.md
@@ -90,7 +104,7 @@ Full boundary and command details: [Codex workflow guide](docs/CODEX_WORKFLOW.md
 
 ## Live TokenHub setup
 
-Create a region-scoped TokenHub key and keep it in a local secret store or `.env` (which is ignored):
+Create a region-scoped TokenHub key and keep it in a local secret store or `.env` file, which is ignored:
 
 ```dotenv
 TOKENHUB_API_KEY=your_tokenhub_api_key_here
@@ -113,13 +127,19 @@ It distinguishes endpoint failure, authentication failure, unavailable/offline m
 
 Official references: [API domains and model list](https://cloud.tencent.com/document/product/1823/130078), [API-key regions and access scope](https://cloud.tencent.com/document/product/1823/130090), [Hy3 invocation](https://cloud.tencent.com/document/product/1823/132252), and [error codes](https://cloud.tencent.com/document/product/1823/131595).
 
-Then run one bounded live review:
+Then run one bounded live CLI review:
 
 ```powershell
 npm run review:staged -- --spec examples/spec.md --output reports/review.md
 ```
 
-or open the staged browser console for the same staged change:
+Or launch the recommended staged-browser workflow from the repository being reviewed:
+
+```powershell
+hy3-review-staged --spec examples/spec.md
+```
+
+Inside the reviewer checkout, the equivalent development command is:
 
 ```powershell
 npm run review:staged:web -- --spec examples/spec.md
@@ -175,7 +195,7 @@ Provider text is never treated as a completed Markdown report. Hy3 must return o
 }
 ```
 
-Runtime validation rejects malformed JSON, missing/unknown fields, unknown enums, empty findings, truncation, content filtering, and unexpected finish reasons. Schema or evidence errors allow **one** repair call with the validation errors, bounded invalid output, and the immutable evidence catalog. Repair has its own 30-second ceiling and never loops.
+Runtime validation rejects malformed JSON, missing or unknown fields, unknown enums, empty findings, truncation, content filtering, and unexpected finish reasons. Schema or evidence errors allow **one** repair call with the validation errors, bounded invalid output, and the immutable evidence catalog. Repair has its own 30-second ceiling and never loops.
 
 Before a provider call, local code:
 
@@ -212,16 +232,16 @@ Provenance includes tool/version, live or offline mode, model, sanitized provide
 
 ## Browser console
 
-The browser is a thin loopback-only shell over the same `reviewArtifacts` engine—there is no second review pipeline. It provides:
+The browser console is a loopback-only interface over the same `reviewArtifacts` engine — there is no second review pipeline. It provides:
 
 - three-column specification, unified diff, and structured result layout;
 - bundled sample, Offline / Live mode, immediate progress, cancellation, and duplicate/stale-response prevention;
-- a staged-input state: launched through the staged launcher (`hy3-review-staged` or `review:staged:web`), the console preloads both editors, shows a **STAGED GIT CHANGE** banner with repository basename, branch, and repo-relative spec path, always preselects Live / Hy3 (with an actionable error when no credential is configured), relabels the primary action **Review with Hy3**, and flags when preloaded inputs are edited;
+- a staged-input state: launched through the staged launcher (`hy3-review-staged` or `review:staged:web`), the console preloads both editors, shows a **STAGED GIT CHANGE** banner with repository basename, branch, and repo-relative spec path, always preselects Live / Hy3 with an actionable error when no credential is configured, relabels the primary action **Review with Hy3**, and flags when preloaded inputs are edited;
 - verdict, coverage matrix, P0–P3 findings, expandable evidence, missing tests, uncertainties, hashes, and validation status;
 - client-side Markdown/JSON downloads of the already validated response; and
 - associated labels, keyboard operation, visible focus, `aria-live` status, disabled states, readable contrast, responsive layout, and reduced-motion support.
 
-The key stays server-side. The server binds to loopback by default, checks Host/origin, serves a fixed file whitelist, enforces request and core artifact limits, returns no raw provider stack trace, and offers no arbitrary file or shell endpoint. The staged bootstrap payload is projected onto a fixed field whitelist before serving: its metadata (source type, repository basename, branch, repo-relative spec path, fixed diff command) adds no credential, environment value, or absolute path, and unknown fields are dropped. The specification and diff artifacts pass through verbatim as review input — they contain exactly what the user wrote and staged, so secrets must not be placed in them.
+The key stays server-side. The server binds to loopback by default, checks Host/origin, serves a fixed file whitelist, enforces request and core artifact limits, returns no raw provider stack trace, and offers no arbitrary file or shell endpoint. The staged bootstrap payload is projected onto a fixed field whitelist before serving: its metadata — source type, repository basename, branch, repo-relative spec path, and fixed diff command — adds no credential, environment value, or absolute path, and unknown fields are dropped. The specification and diff artifacts pass through verbatim as review input: they contain exactly what the user wrote and staged, so secrets must not be placed in them.
 
 ## Offline evaluation and tests
 
@@ -247,7 +267,5 @@ Remaining model-dependent limits:
 - requirement extraction is deterministic Markdown heuristics, not a formal requirements language;
 - a listed TokenHub model may still be inaccessible to a key with different scope, which an actual live call can reveal;
 - transient provider behavior and model output quality remain external dependencies.
-
-## License
 
 [ISC](LICENSE)
