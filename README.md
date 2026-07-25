@@ -10,6 +10,8 @@ The reusable review engine is a standalone CLI. Its primary issue-2 workflow is 
 
 _Real local Chrome capture at 1440×900 using the deterministic **OFFLINE / FAKE** provider._
 
+**▶ [Watch the 41-second Live / Hy3 staged-browser demo (MP4)](docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4)** — the current workflow in one real Live / Hy3 run: staged Git change → browser inputs automatically populated → Hy3 semantic review → local schema validation → local evidence verification → Markdown/JSON report. The recording starts from `hy3-review-staged --spec examples/spec.md`, opens the console with the staged specification and diff already preloaded in Live / Hy3 mode, produces **NOT READY** with requirement coverage, verified citations, findings, and missing tests, and ends on the provenance panel: live mode, `hy3` model, streaming enabled, schema validation passed, evidence validation passed, SHA-256 input hashes.
+
 ## Recommended real workflow: staged browser review
 
 One-time local setup, inside this checkout:
@@ -65,10 +67,6 @@ npm run demo:offline
 ```
 
 The deterministic sample produces **NOT READY** with **2/5 met**: R1 and R2 are met, while R3, R4, and R5 are missing. Its two P1 findings cover the strict `>` check that leaves exactly 30:00 active and the absent rejection of a future `lastSeen`; its three missing tests cover 29:59, exactly 30:00, and `lastSeen > now`. It uses the same input preparation, streaming-shaped provider path, JSON contract, evidence validation, renderer, and atomic output bundle as live mode.
-
-## Historical live evidence
-
-The existing [31-second MP4](docs/assets/hy3-spec-to-diff-demo.mp4) is historical live CLI evidence recorded against an earlier revision of the core reviewer, before the structured-schema, evidence-verification, and browser upgrades. It remains real TokenHub evidence for that revision but must not be presented as the current browser/schema workflow. See [the recording plan](docs/DEMO.md) for the updated 50–55 second staged browser capture; never present an offline result as live.
 
 ## Codex staged-diff workflow
 
@@ -235,6 +233,10 @@ npm run eval:offline
 
 The six self-authored, license-safe regression cases measure schema validity, exact verdict and per-requirement status maps, exact met counts, fixture-specific findings and missing tests, citation validity, fabricated-evidence rejection, secret redaction, prompt-injection boundaries, deterministic output, and absence of partial output after failure/cancellation. Named fixtures fail when an expected requirement or exact diff selector cannot be resolved; unknown automatic input remains uncertain instead of defaulting to met. This small corpus is regression evidence, not a claim of benchmark superiority. Live evaluation never runs automatically in CI.
 
+## Historical evidence
+
+The [31-second MP4](docs/assets/hy3-spec-to-diff-demo.mp4) is real TokenHub CLI evidence recorded against an earlier revision of the core reviewer, before the browser, structured-schema, and evidence-verification upgrades. It is retained as historical evidence for that revision only and must not be presented as the current workflow — the current workflow is the [41-second Live / Hy3 staged-browser demo](docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4) linked at the top. Never present an offline result as live. The demo record and reproduction guide is [docs/DEMO.md](docs/DEMO.md).
+
 ## Scope and limitations
 
 This repository intentionally has no database, login, accounts, history system, RAG, vector store, autonomous coding loop, automatic staging/commits, PR commenting, or cloud deployment layer.
@@ -244,8 +246,7 @@ Remaining model-dependent limits:
 - local evidence checks cannot prove behavioral correctness or detect every missing semantic relationship;
 - requirement extraction is deterministic Markdown heuristics, not a formal requirements language;
 - a listed TokenHub model may still be inaccessible to a key with different scope, which an actual live call can reveal;
-- transient provider behavior and model output quality remain external dependencies; and
-- the updated browser/Codex workflow media still requires an honest manual recording (offline if no credential, live only after successful preflight).
+- transient provider behavior and model output quality remain external dependencies.
 
 ## License
 
