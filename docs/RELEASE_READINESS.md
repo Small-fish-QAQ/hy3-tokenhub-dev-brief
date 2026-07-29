@@ -1,13 +1,13 @@
 # Release readiness and published record
 
-[`v1.2.0 鈥?Auditable evidence and reviewer workflow`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0) was published from commit [`605682066d1cca180c5e5c6842c0ba1fabede108`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/commit/605682066d1cca180c5e5c6842c0ba1fabede108).
+[`v1.2.0 — Auditable evidence and reviewer workflow`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0) was published from commit [`605682066d1cca180c5e5c6842c0ba1fabede108`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/commit/605682066d1cca180c5e5c6842c0ba1fabede108).
 
 This page preserves the verification scope, release checklist, evidence boundaries, and package distinctions used for that release. The post-release README synchronization on `main` in commit [`a2782ee6826e445dcb92365961c5553e380fca9a`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/commit/a2782ee6826e445dcb92365961c5553e380fca9a) changes documentation only; it does not alter the tagged runtime, package contents, or evidence artifacts.
 
 ## Published release
 
 - Semantic version: `v1.2.0`
-- Title: `v1.2.0 鈥?Auditable evidence and reviewer workflow`
+- Title: `v1.2.0 — Auditable evidence and reviewer workflow`
 - Release commit: `605682066d1cca180c5e5c6842c0ba1fabede108`
 - Supported Node.js: `>=18`
 - Successful release-commit CI: [run 30454249622](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/actions/runs/30454249622)
