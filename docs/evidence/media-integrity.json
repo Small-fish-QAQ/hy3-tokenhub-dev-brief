@@ -171,8 +171,8 @@
       "evidence_role": "preserved historical human-readable Live report",
       "status": "live_verified",
       "file_type": "markdown",
-      "size_bytes": 5827,
-      "sha256": "ef11b775b0670fc3c9ca2133225e90a1460f11c7e78bbc7a83aba3ab71b1d282",
+      "size_bytes": 5822,
+      "sha256": "1382282aa76ed788f04c614394e5689cf70d7b7581f42d7354fbd96886f1decc",
       "dimensions": null,
       "duration_seconds": null,
       "classification": "historical"

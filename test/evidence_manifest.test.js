@@ -5,11 +5,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 
 const {
   CLASSIFICATION_VOCABULARY,
   EXPECTED_MEDIA_INSPECTION,
+  GIT_ATTRIBUTES_PATH,
   SCHEMA_VERSION,
   STATUS_VOCABULARY,
   VERIFICATION_SCOPE,
@@ -19,6 +21,7 @@ const {
   verifyCiConfiguration,
   verifyDocumentation,
   verifyEvidence,
+  verifyGitAttributes,
   verifyLiveReport,
   verifyManifestMediaConsistency,
   verifyPackageFacts,
@@ -34,6 +37,22 @@ const RETAINED_LIVE_EVIDENCE_HASHES = Object.freeze({
     '3ec604e7838ac35fcd7fd0e5c1a2d62154c2eef5207a71707d9df4372e7b9c45',
   'docs/evidence/live-verification-2026-07-22.md':
     '36a92144ea2087a397423c3fb16c2f862bcaa37e42f4129819e746e9b34dc85f'
+});
+const CANONICAL_GIT_ATTRIBUTES = [
+  '* text=auto eol=lf',
+  '',
+  '*.png binary',
+  '*.jpg binary',
+  '*.jpeg binary',
+  '*.gif binary',
+  '*.webp binary',
+  '*.mp4 binary',
+  '*.pdf binary',
+  ''
+].join('\n');
+const CANONICAL_SAMPLE_REPORT = Object.freeze({
+  size_bytes: 5822,
+  sha256: '1382282aa76ed788f04c614394e5689cf70d7b7581f42d7354fbd96886f1decc'
 });
 
 function completeEvidenceManifest() {
@@ -231,6 +250,35 @@ function mp4Asset(buffer, overrides = {}) {
   };
 }
 
+function markdownAsset(buffer, overrides = {}) {
+  return {
+    path: 'asset.md',
+    associated_flow: 'synthetic',
+    evidence_role: 'synthetic text evidence',
+    status: 'offline_verified',
+    file_type: 'markdown',
+    size_bytes: buffer.length,
+    sha256: createHash('sha256').update(buffer).digest('hex'),
+    dimensions: null,
+    duration_seconds: null,
+    classification: 'primary',
+    ...overrides
+  };
+}
+
+function checkoutPolicyMediaManifest() {
+  return {
+    assets: [
+      { path: 'docs/evidence/report.md', file_type: 'markdown' },
+      { path: 'docs/evidence/report.json', file_type: 'json' }
+    ]
+  };
+}
+
+async function writeGitAttributes(root, contents = CANONICAL_GIT_ATTRIBUTES) {
+  await fs.writeFile(path.join(root, GIT_ATTRIBUTES_PATH), contents, 'utf8');
+}
+
 function completeLiveReportDocument(manifest = completeEvidenceManifest()) {
   const live = manifest.evidence.live_report;
   return {
@@ -353,6 +401,81 @@ test('malformed manifest JSON produces a precise diagnostic', async (t) => {
   assert.equal(result.ok, false);
   assert.ok(result.errors.some((error) =>
     error.file === 'docs/evidence/evidence-manifest.json' && /malformed JSON/.test(error.message)
+  ));
+});
+
+test('missing .gitattributes fails the repository checkout policy check clearly', async (t) => {
+  const root = await temporaryDirectory(t);
+  const errors = [];
+  await verifyGitAttributes(root, checkoutPolicyMediaManifest(), errors);
+  assert.ok(errors.some((error) =>
+    error.file === GIT_ATTRIBUTES_PATH &&
+    error.field === '$' &&
+    /required repository checkout policy file does not exist/.test(error.message)
+  ));
+});
+
+test('removing eol=lf weakens the repository checkout policy and fails', async (t) => {
+  const root = await temporaryDirectory(t);
+  await writeGitAttributes(root, CANONICAL_GIT_ATTRIBUTES.replace(' eol=lf', ''));
+  const errors = [];
+  await verifyGitAttributes(root, checkoutPolicyMediaManifest(), errors);
+  assert.ok(errors.some((error) =>
+    error.file === GIT_ATTRIBUTES_PATH &&
+    /text checkout must be pinned/.test(error.message)
+  ));
+  assert.ok(errors.some((error) =>
+    error.field === 'docs/evidence/report.md' &&
+    /eol=lf/.test(error.message)
+  ));
+  assert.ok(errors.some((error) =>
+    error.field === 'docs/evidence/report.json' &&
+    /eol=lf/.test(error.message)
+  ));
+});
+
+test('later attribute rules cannot weaken integrity-protected text checkout', async (t) => {
+  const root = await temporaryDirectory(t);
+  await writeGitAttributes(
+    root,
+    `${CANONICAL_GIT_ATTRIBUTES}docs/evidence/*.md eol=crlf\n*.json -text\n`
+  );
+  const errors = [];
+  await verifyGitAttributes(root, checkoutPolicyMediaManifest(), errors);
+  assert.ok(errors.some((error) =>
+    error.field === 'docs/evidence/report.md' &&
+    /found text="auto", eol="crlf"/.test(error.message)
+  ));
+  assert.ok(errors.some((error) =>
+    error.field === 'docs/evidence/report.json' &&
+    /found text=unset, eol="lf"/.test(error.message)
+  ));
+});
+
+test('all required binary extensions remain excluded from text conversion', async (t) => {
+  const root = await temporaryDirectory(t);
+  await writeGitAttributes(root);
+  const passingErrors = [];
+  await verifyGitAttributes(root, checkoutPolicyMediaManifest(), passingErrors);
+  assert.deepEqual(passingErrors, []);
+
+  for (const extension of ['png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'pdf']) {
+    const weakened = CANONICAL_GIT_ATTRIBUTES.replace(`*.${extension} binary\n`, '');
+    await writeGitAttributes(root, weakened);
+    const errors = [];
+    await verifyGitAttributes(root, checkoutPolicyMediaManifest(), errors);
+    assert.ok(errors.some((error) =>
+      error.field === `*.${extension}` &&
+      /must disable text conversion/.test(error.message)
+    ), extension);
+  }
+
+  await writeGitAttributes(root, `${CANONICAL_GIT_ATTRIBUTES}*.png text\n`);
+  const overriddenErrors = [];
+  await verifyGitAttributes(root, checkoutPolicyMediaManifest(), overriddenErrors);
+  assert.ok(overriddenErrors.some((error) =>
+    error.field === '*.png' &&
+    /must disable text conversion/.test(error.message)
   ));
 });
 
@@ -686,6 +809,32 @@ test('retained Live evidence remains byte-for-byte historical version 1.1.0', as
   assert.equal(report.provenance.tool.version, '1.1.0');
 });
 
+test('canonical sample report bytes match the committed-blob integrity record', async () => {
+  const root = path.resolve(__dirname, '..');
+  const relativePath = 'docs/examples/sample-pr-readiness-report.md';
+  const bytes = await fs.readFile(path.join(root, ...relativePath.split('/')));
+  const committedBytes = execFileSync('git', ['show', `HEAD:${relativePath}`], {
+    cwd: root,
+    encoding: null,
+    maxBuffer: 1024 * 1024,
+    windowsHide: true
+  });
+  const mediaManifest = JSON.parse(await fs.readFile(
+    path.join(root, 'docs', 'evidence', 'media-integrity.json'),
+    'utf8'
+  ));
+  const asset = mediaManifest.assets.find((item) => item.path === relativePath);
+  assert.ok(asset, `${relativePath} must remain in the media-integrity inventory`);
+  assert.deepEqual(bytes, committedBytes);
+  assert.equal(committedBytes.length, CANONICAL_SAMPLE_REPORT.size_bytes);
+  assert.equal(
+    createHash('sha256').update(committedBytes).digest('hex'),
+    CANONICAL_SAMPLE_REPORT.sha256
+  );
+  assert.equal(asset.size_bytes, CANONICAL_SAMPLE_REPORT.size_bytes);
+  assert.equal(asset.sha256, CANONICAL_SAMPLE_REPORT.sha256);
+});
+
 test('machine-readable report and primary-demo relationships must agree', () => {
   const manifest = completeEvidenceManifest();
   manifest.evidence.live_report.relationship_to_primary_demo = 'same_run';
@@ -749,6 +898,37 @@ test('missing repository-only media produces path-specific package-scope guidanc
     /repository_checkout/.test(error.message) &&
     /npm package intentionally omits/.test(error.message)
   ));
+});
+
+test('Windows-style CRLF bytes produce an exact SHA mismatch without normalization', async (t) => {
+  const root = await temporaryDirectory(t);
+  const lfBytes = Buffer.from('# Evidence\n\nCanonical line.\n', 'utf8');
+  const crlfBytes = Buffer.from('# Evidence\r\n\r\nCanonical line.\r\n', 'utf8');
+  await fs.writeFile(path.join(root, 'asset.md'), crlfBytes);
+  const errors = [];
+  await verifyMediaAssets(root, {
+    assets: [markdownAsset(lfBytes)]
+  }, { errors, warnings: [] });
+  const observedHash = createHash('sha256').update(crlfBytes).digest('hex');
+  assert.ok(errors.some((error) =>
+    error.field === '$.assets[0].size_bytes' &&
+    new RegExp(`expected ${lfBytes.length}, found ${crlfBytes.length}`).test(error.message)
+  ));
+  assert.ok(errors.some((error) =>
+    error.field === '$.assets[0].sha256' &&
+    error.message.includes(`found ${observedHash}`)
+  ));
+});
+
+test('canonical LF evidence bytes pass exact size and SHA verification', async (t) => {
+  const root = await temporaryDirectory(t);
+  const lfBytes = Buffer.from('# Evidence\n\nCanonical line.\n', 'utf8');
+  await fs.writeFile(path.join(root, 'asset.md'), lfBytes);
+  const errors = [];
+  await verifyMediaAssets(root, {
+    assets: [markdownAsset(lfBytes)]
+  }, { errors, warnings: [] });
+  assert.deepEqual(errors, []);
 });
 
 test('SHA-256 mismatches are detected from actual fixture bytes', async (t) => {

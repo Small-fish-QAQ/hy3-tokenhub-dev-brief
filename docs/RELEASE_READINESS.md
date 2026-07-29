@@ -67,7 +67,7 @@ npm test
 npm run eval:offline
 ```
 
-Current verified facts are 234/234 Node tests, 42/42 deterministic evaluation checks across six self-authored cases, and a packed-CLI smoke that verifies required runtime files while excluding local settings, credentials, and both repository-only MP4s. CI performs no Live provider call, credential-dependent check, Chrome automation, or coverage threshold.
+Current verified facts are 241/241 Node tests, 42/42 deterministic evaluation checks across six self-authored cases, and a packed-CLI smoke that verifies required runtime files while excluding local settings, credentials, and both repository-only MP4s. CI performs no Live provider call, credential-dependent check, Chrome automation, or coverage threshold.
 
 ## Integrity and limitations
 

@@ -196,8 +196,8 @@
     "tests": {
       "status": "offline_verified",
       "command": "npm test",
-      "tests_passed": 234,
-      "tests_total": 234,
+      "tests_passed": 241,
+      "tests_total": 241,
       "network_required": false
     },
     "offline_evaluation": {
@@ -250,6 +250,7 @@
     "media_manifest_path": "docs/evidence/media-integrity.json"
   },
   "tracked_paths": [
+    ".gitattributes",
     ".npmignore",
     "package.json",
     "README.md",
