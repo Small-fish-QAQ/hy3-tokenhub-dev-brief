@@ -1,17 +1,22 @@
 # Codex + Hy3 Evidence-Grounded Spec Diff Reviewer
 
+[![Release](https://img.shields.io/github/v/release/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer?display_name=tag&sort=semver)](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0)
+[![CI](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/actions/runs/30454249622)
+[![License: ISC](https://img.shields.io/badge/license-ISC-blue.svg)](LICENSE)
+
+
 ## Fast Reviewer Path
 
 1. Inspect the versioned [evidence manifest](docs/evidence/evidence-manifest.json) and [media-integrity inventory](docs/evidence/media-integrity.json).
 2. From the complete source checkout, run the credential-free verifier: `npm run evidence:verify`.
 3. Watch the current [41.567-second Live / Hy3 staged-browser demo](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4).
-4. Inspect the separate bounded current-engine CLI Live [Markdown report](docs/evidence/live-report-2026-07-22.md), [structured JSON/provenance](docs/evidence/live-report-2026-07-22.json), and [sanitized execution record](docs/evidence/live-verification-2026-07-22.md). This is a separate Live run, not the report downloaded in the browser video. It was captured with tool version `1.1.0`; evidence hardening did not re-execute or rewrite it, so retaining that older capture for the planned `1.2.0` release is expected and honest.
-5. Review the current **241/241 tests**, **42/42 deterministic evaluation checks across six fixtures**, and [Ubuntu/Windows and Node 18.x/24.x CI](.github/workflows/ci.yml).
-6. Open the detailed workflow sections below only as needed; future release material is in [release readiness](docs/RELEASE_READINESS.md).
+4. Inspect the separate bounded retained CLI Live [Markdown report](docs/evidence/live-report-2026-07-22.md), [structured JSON/provenance](docs/evidence/live-report-2026-07-22.json), and [sanitized execution record](docs/evidence/live-verification-2026-07-22.md). This is a separate Live run, not the report downloaded in the browser video. It was captured with tool version `1.1.0`; evidence hardening did not re-execute or rewrite it, so retaining that older capture in the published [`v1.2.0` release](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0) is expected and honest.
+5. Review the current **241/241 tests**, **42/42 deterministic evaluation checks across six fixtures**, and the successful [Ubuntu/Windows and Node 18.x/24.x CI run](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/actions/runs/30454249622) at the release commit.
+6. Open the detailed workflow sections below only as needed; the published [`v1.2.0` release notes](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0) summarize the current release, while [release readiness](docs/RELEASE_READINESS.md) retains the detailed verification checklist.
 
 The verifier has explicit `repository_checkout` scope: it checks the complete source repository evidence archive, including schemas, repository-relative paths with realpath containment, documentation references, report provenance, actual SHA-256 values and sizes, PNG dimensions, and MP4 durations without internet access or a TokenHub credential. The npm tarball is intentionally a small CLI/runtime distribution, not the complete evidence archive; it excludes both large MP4 files. `npm run package:smoke` separately packs the real tarball, checks its runtime inventory and those exclusions, extracts it, and executes the packed `hy3-review-staged --help` path.
 
-Hashes prove file identity and change detection; they do not prove that recorded media depicts a real provider call. Secret and private-path scanning covers textual manifests, JSON, and Markdown only. It performs no OCR, PNG-pixel inspection, MP4-frame inspection, or privacy inspection of PNG ancillary chunks and MP4 container metadata. Every PNG and MP4 therefore requires manual visual privacy review for credentials, private paths, personal data, and unintended content, plus separate metadata review; this repository does not claim that either checklist gate is complete.
+Hashes prove file identity and change detection; they do not prove that recorded media depicts a real provider call. Secret and private-path scanning covers textual manifests, JSON, and Markdown only; it performs no OCR, PNG-pixel inspection, or MP4-frame inspection. The submitted PNG and MP4 assets were personally recorded or selected and visually reviewed by the author, with no credential visible in the submitted media. Automated media checks separately bind the committed files to their actual bytes and recorded image/video properties. PNG ancillary chunks and MP4 container metadata remain outside textual secret scanning, and none of these checks alone proves provider-call authenticity or semantic correctness.
 
 **Does the staged implementation satisfy the written specification?**
 
@@ -158,7 +163,7 @@ Inside the reviewer checkout, the equivalent development command is:
 npm run review:staged:web -- --spec examples/spec.md
 ```
 
-The repository includes the [sanitized record of one bounded live verification](docs/evidence/live-verification-2026-07-22.md), its byte-for-byte retained [Markdown report](docs/evidence/live-report-2026-07-22.md), and [structured JSON/provenance](docs/evidence/live-report-2026-07-22.json). They record the real finish reason, request-ID presence, hashes, validation outcome, and producing tool version `1.1.0` without retaining credentials or absolute paths. Evidence hardening did not re-execute or rewrite this run. Its older capture version is intentionally retained for the planned `1.2.0` repository release. This CLI Live bundle is a separate run from the current staged-browser video and is not presented as that video's downloaded report.
+The repository includes the [sanitized record of one bounded live verification](docs/evidence/live-verification-2026-07-22.md), its byte-for-byte retained [Markdown report](docs/evidence/live-report-2026-07-22.md), and [structured JSON/provenance](docs/evidence/live-report-2026-07-22.json). They record the real finish reason, request-ID presence, hashes, validation outcome, and producing tool version `1.1.0` without retaining credentials or absolute paths. Evidence hardening did not re-execute or rewrite this run. Its older capture version is intentionally retained in the published `v1.2.0` repository release. This CLI Live bundle is a separate run from the current staged-browser video and is not presented as that video's downloaded report.
 
 ## Direct CLI
 
@@ -272,7 +277,7 @@ The current suite passes **241/241 Node tests**. The six self-authored, license-
 
 ## Historical evidence
 
-The [31-second MP4](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/hy3-spec-to-diff-demo.mp4) is real TokenHub CLI evidence recorded against an earlier revision of the core reviewer, before the browser, structured-schema, and evidence-verification upgrades. It is retained as historical evidence for that revision only and must not be presented as the current workflow — the current workflow is the [41-second Live / Hy3 staged-browser demo](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4) linked at the top. Never present an offline result as live. The demo record and reproduction guide is [docs/DEMO.md](docs/DEMO.md).
+The [31-second MP4](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/hy3-spec-to-diff-demo.mp4) is real TokenHub CLI evidence recorded against an earlier revision of the core reviewer, before the browser, structured-schema, and evidence-verification upgrades. It is retained as historical evidence for that revision only and must not be presented as the current workflow — the current workflow is the [41.567-second Live / Hy3 staged-browser demo](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4) linked at the top. Never present an offline result as live. The demo record and reproduction guide is [docs/DEMO.md](docs/DEMO.md).
 
 ## Scope and limitations
 
