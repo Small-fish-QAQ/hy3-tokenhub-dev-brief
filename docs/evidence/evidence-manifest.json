@@ -11,7 +11,7 @@
   "repository": {
     "name": "hy3-tokenhub-spec-diff-reviewer",
     "url": "https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer",
-    "package_version": "1.1.0",
+    "package_version": "1.2.0",
     "node_support": ">=18"
   },
   "product": {
