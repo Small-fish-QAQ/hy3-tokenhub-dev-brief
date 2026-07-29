@@ -27,6 +27,14 @@ const {
 
 const SPECIFICATION_HASH = 'a'.repeat(64);
 const DIFF_HASH = 'b'.repeat(64);
+const RETAINED_LIVE_EVIDENCE_HASHES = Object.freeze({
+  'docs/evidence/live-report-2026-07-22.json':
+    'e777ad7fd4b053b7bb51f4448e86ba34f997f890eb1bb2a41e3c07f4fb794b2e',
+  'docs/evidence/live-report-2026-07-22.md':
+    '3ec604e7838ac35fcd7fd0e5c1a2d62154c2eef5207a71707d9df4372e7b9c45',
+  'docs/evidence/live-verification-2026-07-22.md':
+    '36a92144ea2087a397423c3fb16c2f862bcaa37e42f4129819e746e9b34dc85f'
+});
 
 function completeEvidenceManifest() {
   return {
@@ -35,7 +43,7 @@ function completeEvidenceManifest() {
     repository: {
       name: 'synthetic',
       url: 'https://example.test/synthetic',
-      package_version: '1.0.0',
+      package_version: '1.2.0',
       node_support: '>=18'
     },
     product: {
@@ -77,6 +85,7 @@ function completeEvidenceManifest() {
         json_path: 'docs/evidence/report.json',
         record_path: 'docs/evidence/record.md',
         generated_at: '2026-01-01T00:00:00.000Z',
+        tool_version: '1.1.0',
         mode: 'live',
         model: 'hy3',
         provider_host: 'example.test',
@@ -230,7 +239,7 @@ function completeLiveReportDocument(manifest = completeEvidenceManifest()) {
     provenance: {
       tool: {
         name: 'Synthetic reviewer',
-        version: manifest.repository.package_version
+        version: live.tool_version
       },
       mode: live.mode,
       model: live.model,
@@ -250,6 +259,24 @@ function completeLiveReportDocument(manifest = completeEvidenceManifest()) {
       },
       outputFormatVersion: '1.0'
     }
+  };
+}
+
+function completePackageDocument(manifest = completeEvidenceManifest(), overrides = {}) {
+  return {
+    name: manifest.repository.name,
+    version: manifest.repository.package_version,
+    repository: {
+      url: `git+${manifest.repository.url}.git`
+    },
+    engines: {
+      node: manifest.repository.node_support
+    },
+    scripts: {
+      'evidence:verify': 'node scripts/verify_evidence.js',
+      'package:smoke': 'node scripts/package_smoke.js'
+    },
+    ...overrides
   };
 }
 
@@ -302,6 +329,19 @@ test('valid complete synthetic manifests pass schema validation', () => {
   assert.deepEqual(validateMediaManifest(completeMediaManifest(), {
     requireProductionInventory: false
   }), []);
+});
+
+test('current package 1.2.0 and retained Live-report tool 1.1.0 are independently valid', async (t) => {
+  const { root, manifest } = await writeLiveReportFixture(t);
+  await fs.writeFile(
+    path.join(root, 'package.json'),
+    JSON.stringify(completePackageDocument(manifest)),
+    'utf8'
+  );
+  const errors = [];
+  await verifyPackageFacts(root, manifest, errors);
+  await verifyLiveReport(root, manifest, errors);
+  assert.deepEqual(errors, []);
 });
 
 test('malformed manifest JSON produces a precise diagnostic', async (t) => {
@@ -364,6 +404,17 @@ test('missing required metadata is reported with its JSON field', () => {
   assert.ok(validateEvidenceManifest(manifest, {
     requireProductionInventory: false
   }).some((error) => error.field === '$.repository.node_support'));
+
+  for (const invalidValue of [undefined, '', '   ', 1.1]) {
+    const invalidToolVersion = completeEvidenceManifest();
+    invalidToolVersion.evidence.live_report.tool_version = invalidValue;
+    assert.ok(validateEvidenceManifest(invalidToolVersion, {
+      requireProductionInventory: false
+    }).some((error) =>
+      error.field === '$.evidence.live_report.tool_version' &&
+      /non-empty string/.test(error.message)
+    ));
+  }
 });
 
 test('path traversal and absolute external paths are rejected', () => {
@@ -607,6 +658,34 @@ test('input-hash drift from the Live report is rejected', async (t) => {
   ));
 });
 
+test('captured Live-report tool-version drift is rejected', async (t) => {
+  const errors = await liveReportErrors(t, (manifest) => {
+    manifest.evidence.live_report.tool_version = '1.2.0';
+  });
+  assert.ok(errors.some((error) =>
+    error.field === '$.provenance.tool.version' &&
+    /evidence\.live_report\.tool_version/.test(error.message) &&
+    /manifest claims "1\.2\.0", report contains "1\.1\.0"/.test(error.message)
+  ));
+});
+
+test('retained Live evidence remains byte-for-byte historical version 1.1.0', async () => {
+  const root = path.resolve(__dirname, '..');
+  for (const [relativePath, expectedHash] of Object.entries(RETAINED_LIVE_EVIDENCE_HASHES)) {
+    const bytes = await fs.readFile(path.join(root, ...relativePath.split('/')));
+    assert.equal(
+      createHash('sha256').update(bytes).digest('hex'),
+      expectedHash,
+      `${relativePath} must remain unchanged`
+    );
+  }
+  const report = JSON.parse(await fs.readFile(
+    path.join(root, 'docs', 'evidence', 'live-report-2026-07-22.json'),
+    'utf8'
+  ));
+  assert.equal(report.provenance.tool.version, '1.1.0');
+});
+
 test('machine-readable report and primary-demo relationships must agree', () => {
   const manifest = completeEvidenceManifest();
   manifest.evidence.live_report.relationship_to_primary_demo = 'same_run';
@@ -771,25 +850,36 @@ test('missing reviewer documentation references are diagnosed', async (t) => {
 test('package name drift is rejected', async (t) => {
   const root = await temporaryDirectory(t);
   const manifest = completeEvidenceManifest();
-  await fs.writeFile(path.join(root, 'package.json'), JSON.stringify({
-    name: 'different-package-name',
-    version: manifest.repository.package_version,
-    repository: {
-      url: 'git+https://example.test/synthetic.git'
-    },
-    engines: {
-      node: manifest.repository.node_support
-    },
-    scripts: {
-      'evidence:verify': 'node scripts/verify_evidence.js',
-      'package:smoke': 'node scripts/package_smoke.js'
-    }
-  }), 'utf8');
+  await fs.writeFile(
+    path.join(root, 'package.json'),
+    JSON.stringify(completePackageDocument(manifest, {
+      name: 'different-package-name'
+    })),
+    'utf8'
+  );
   const errors = [];
   await verifyPackageFacts(root, manifest, errors);
   assert.ok(errors.some((error) =>
     error.field === '$.repository.name' &&
     /does not match package.json name/.test(error.message)
+  ));
+});
+
+test('current repository package-version drift from package.json is rejected', async (t) => {
+  const root = await temporaryDirectory(t);
+  const manifest = completeEvidenceManifest();
+  await fs.writeFile(
+    path.join(root, 'package.json'),
+    JSON.stringify(completePackageDocument(manifest, {
+      version: '1.1.0'
+    })),
+    'utf8'
+  );
+  const errors = [];
+  await verifyPackageFacts(root, manifest, errors);
+  assert.ok(errors.some((error) =>
+    error.field === '$.repository.package_version' &&
+    /does not match package\.json version 1\.1\.0/.test(error.message)
   ));
 });
 

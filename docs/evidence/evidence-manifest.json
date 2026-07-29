@@ -172,6 +172,7 @@
       "json_path": "docs/evidence/live-report-2026-07-22.json",
       "record_path": "docs/evidence/live-verification-2026-07-22.md",
       "generated_at": "2026-07-22T14:50:02.274Z",
+      "tool_version": "1.1.0",
       "mode": "live",
       "model": "hy3",
       "provider_host": "tokenhub.tencentmaas.com",
@@ -195,8 +196,8 @@
     "tests": {
       "status": "offline_verified",
       "command": "npm test",
-      "tests_passed": 230,
-      "tests_total": 230,
+      "tests_passed": 234,
+      "tests_total": 234,
       "network_required": false
     },
     "offline_evaluation": {
@@ -268,7 +269,7 @@
     "test/package_smoke.test.js"
   ],
   "limitations": [
-    "The retained Live runs were not re-executed during evidence hardening.",
+    "The retained current-engine CLI Live report was captured with tool version 1.1.0 and was not re-executed or rewritten during evidence hardening; retaining that older capture for the planned 1.2.0 release is expected.",
     "SHA-256 proves file identity and detects missing or changed bytes; it does not prove that a screenshot or video depicts a real provider call.",
     "The current-engine CLI Live report is separate from the current staged-browser video run.",
     "The Singapore endpoint is documented but was not executed in this repository.",

@@ -29,6 +29,8 @@ This release keeps the existing review runtime intact and adds an auditable evid
 
 The current primary demonstration remains the [41.567-second Live / Hy3 staged-browser MP4](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4). The promoted current-engine CLI Live report is a separate bounded run, not the report downloaded in that browser video.
 
+The planned repository release is `1.2.0`, while the retained current-engine CLI Live report was captured with tool version `1.1.0`. Evidence hardening did not re-execute or rewrite that Live run. Retaining its older capture version is expected and honest: `repository.package_version` describes the current package, while `evidence.live_report.tool_version` describes the tool that produced the retained report.
+
 `npm run evidence:verify` has `repository_checkout` scope and verifies the complete evidence archive in a source checkout. The npm tarball is deliberately a smaller CLI/runtime distribution: it omits both large MP4 files and must not be described as containing the complete evidence archive. `npm run package:smoke` validates the actual packed inventory and extracted CLI independently.
 
 ## Commands
@@ -65,7 +67,7 @@ npm test
 npm run eval:offline
 ```
 
-Current verified facts are 230/230 Node tests, 42/42 deterministic evaluation checks across six self-authored cases, and a packed-CLI smoke that verifies required runtime files while excluding local settings, credentials, and both repository-only MP4s. CI performs no Live provider call, credential-dependent check, Chrome automation, or coverage threshold.
+Current verified facts are 234/234 Node tests, 42/42 deterministic evaluation checks across six self-authored cases, and a packed-CLI smoke that verifies required runtime files while excluding local settings, credentials, and both repository-only MP4s. CI performs no Live provider call, credential-dependent check, Chrome automation, or coverage threshold.
 
 ## Integrity and limitations
 
@@ -93,10 +95,15 @@ Known limitations:
 
 ## Later publication commands
 
-Run these only after reviewing and committing the final release diff:
+Run the version command only when a human begins the later release preparation:
 
 ```powershell
 npm version 1.2.0 --no-git-tag-version
+```
+
+Then update `docs/evidence/evidence-manifest.json` so `repository.package_version` is `1.2.0`, while preserving `evidence.live_report.tool_version` as `1.1.0`. The version-preparation commit must include `package.json`, the modified `package-lock.json`, and `docs/evidence/evidence-manifest.json`. Review that complete version diff before running:
+
+```powershell
 npm ci
 npm run lint
 npm run docs:check
@@ -106,7 +113,7 @@ npm pack --dry-run
 npm run package:smoke
 npm test
 npm run eval:offline
-git add package.json package-lock.json
+git add package.json package-lock.json docs/evidence/evidence-manifest.json
 git commit -m "chore: prepare v1.2.0"
 git tag -a v1.2.0 -m "v1.2.0 — Auditable evidence and reviewer workflow"
 git push origin main

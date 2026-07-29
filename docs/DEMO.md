@@ -18,7 +18,7 @@ No API key, username, absolute path, browser-profile UI, or unrelated notificati
 
 Live output is a real model response, so exact met counts, finding severities, and wording can vary between live runs. The stable demonstrated facts are the ones listed above; fixed counts such as "2/5 met" or "two P1 findings" are guaranteed only by the deterministic offline fixture below.
 
-The retained current-engine CLI Live [Markdown report](evidence/live-report-2026-07-22.md), [structured JSON/provenance](evidence/live-report-2026-07-22.json), and [execution record](evidence/live-verification-2026-07-22.md) are a separate bounded run. They must not be presented as the report downloaded in this browser recording.
+The retained current-engine CLI Live [Markdown report](evidence/live-report-2026-07-22.md), [structured JSON/provenance](evidence/live-report-2026-07-22.json), and [execution record](evidence/live-verification-2026-07-22.md) are a separate bounded run captured with tool version `1.1.0`. Evidence hardening did not re-execute or rewrite that run. Keeping this older capture for the planned `1.2.0` release is expected and honest, and it must not be presented as the report downloaded in this browser recording.
 
 ## 2. Deterministic Offline / Fake browser workflow (reproducible without a credential)
 
