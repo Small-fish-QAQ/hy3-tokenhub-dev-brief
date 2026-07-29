@@ -2,6 +2,8 @@
 
 Three pieces of demo media exist: the recorded current Live / Hy3 staged-browser demo, a deterministic Offline / Fake workflow anyone can reproduce without a credential, and a historical CLI recording from an earlier revision. Never splice, speed up, or relabel a fake result as live.
 
+The current browser demo and evidence boundaries are published with [`v1.2.0`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0). A later README-only synchronization on `main` does not change the tagged media or runtime.
+
 ## 1. Current demo — recorded Live / Hy3 staged-browser review
 
 [`docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4) is a 41.567-second recording of one real Live / Hy3 execution of the current workflow: staged Git change → browser inputs automatically populated → Hy3 semantic review → local schema validation → local evidence verification → Markdown/JSON report.
@@ -18,7 +20,7 @@ No API key, username, absolute path, browser-profile UI, or unrelated notificati
 
 Live output is a real model response, so exact met counts, finding severities, and wording can vary between live runs. The stable demonstrated facts are the ones listed above; fixed counts such as "2/5 met" or "two P1 findings" are guaranteed only by the deterministic offline fixture below.
 
-The retained current-engine CLI Live [Markdown report](evidence/live-report-2026-07-22.md), [structured JSON/provenance](evidence/live-report-2026-07-22.json), and [execution record](evidence/live-verification-2026-07-22.md) are a separate bounded run captured with tool version `1.1.0`. Evidence hardening did not re-execute or rewrite that run. Keeping this older capture for the planned `1.2.0` release is expected and honest, and it must not be presented as the report downloaded in this browser recording.
+The retained current-engine CLI Live [Markdown report](evidence/live-report-2026-07-22.md), [structured JSON/provenance](evidence/live-report-2026-07-22.json), and [execution record](evidence/live-verification-2026-07-22.md) are a separate bounded run captured with tool version `1.1.0`. Evidence hardening did not re-execute or rewrite that run. Keeping this older capture in the published [`v1.2.0` release](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0) is expected and honest, and it must not be presented as the report downloaded in this browser recording.
 
 ## 2. Deterministic Offline / Fake browser workflow (reproducible without a credential)
 
@@ -33,7 +35,7 @@ The deterministic sample produces exactly **NOT READY** with **2/5 met** (R1 and
 
 Real-Chrome captures of this offline console at 1366×768, 1440×900 (the README preview), and 1920×1080 are retained under [`docs/assets/browser/`](assets/browser/) as responsive validation evidence.
 
-## 3. Historical evidence —31-second live CLI recording
+## 3. Historical evidence — 31-second live CLI recording
 
 [`docs/assets/hy3-spec-to-diff-demo.mp4`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/hy3-spec-to-diff-demo.mp4) is real TokenHub CLI evidence recorded against an earlier revision of the core reviewer, before the browser, structured-schema, and evidence-verification upgrades. It is retained as historical evidence only and must not be presented as the current browser/schema workflow.
 
