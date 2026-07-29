@@ -270,7 +270,7 @@
     "test/package_smoke.test.js"
   ],
   "limitations": [
-    "The retained current-engine CLI Live report was captured with tool version 1.1.0 and was not re-executed or rewritten during evidence hardening; retaining that older capture for the planned 1.2.0 release is expected.",
+    "The retained current-engine CLI Live report was captured with tool version 1.1.0 and was not re-executed or rewritten during evidence hardening; retaining that older capture in the published 1.2.0 release is expected.",
     "SHA-256 proves file identity and detects missing or changed bytes; it does not prove that a screenshot or video depicts a real provider call.",
     "The current-engine CLI Live report is separate from the current staged-browser video run.",
     "The Singapore endpoint is documented but was not executed in this repository.",

@@ -1,13 +1,13 @@
 # Release readiness and published record
 
-[`v1.2.0 — Auditable evidence and reviewer workflow`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0) was published from commit [`605682066d1cca180c5e5c6842c0ba1fabede108`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/commit/605682066d1cca180c5e5c6842c0ba1fabede108).
+[`v1.2.0 鈥?Auditable evidence and reviewer workflow`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/releases/tag/v1.2.0) was published from commit [`605682066d1cca180c5e5c6842c0ba1fabede108`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/commit/605682066d1cca180c5e5c6842c0ba1fabede108).
 
 This page preserves the verification scope, release checklist, evidence boundaries, and package distinctions used for that release. The post-release README synchronization on `main` in commit [`a2782ee6826e445dcb92365961c5553e380fca9a`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/commit/a2782ee6826e445dcb92365961c5553e380fca9a) changes documentation only; it does not alter the tagged runtime, package contents, or evidence artifacts.
 
 ## Published release
 
 - Semantic version: `v1.2.0`
-- Title: `v1.2.0 — Auditable evidence and reviewer workflow`
+- Title: `v1.2.0 鈥?Auditable evidence and reviewer workflow`
 - Release commit: `605682066d1cca180c5e5c6842c0ba1fabede108`
 - Supported Node.js: `>=18`
 - Successful release-commit CI: [run 30454249622](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/actions/runs/30454249622)
@@ -110,3 +110,14 @@ The immutable release boundary is:
 - Historical CLI demo duration: approximately `31` seconds
 
 The later README-only commit `a2782ee6826e445dcb92365961c5553e380fca9a` intentionally remains outside the `v1.2.0` tag. Documentation-only synchronization does not require moving the tag, replacing release assets, or publishing `v1.2.1`.
+
+## Historical publication procedure
+
+The `v1.2.0` release already exists. The following command names are retained only as an auditable record of the publication path; they must not be rerun to move, replace, or recreate the existing tag and release:
+
+    git tag -a v1.2.0 -m "v1.2.0 — Auditable evidence and reviewer workflow"
+    git push origin main
+    git push origin v1.2.0
+    gh release create v1.2.0 --repo Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer
+
+The submitted PNG and MP4 assets received manual visual privacy review by the author. That review is an author-attested process outside automated verification and is not recorded as completed by the verifier itself. Automated checks bind the committed files to their recorded bytes and properties but do not inspect image pixels or video frames and do not independently prove provider-call authenticity.
