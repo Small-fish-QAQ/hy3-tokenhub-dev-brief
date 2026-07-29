@@ -1,0 +1,232 @@
+{
+  "formatVersion": "1.0",
+  "result": {
+    "verdict": "needs_information",
+    "summary": "The diff implements sessionStatus with an active/expired split but uses a strict greater-than threshold (contradicting R3's 'at or after exactly 30 minutes'), omits the lastSeen>now rejection (R4), and provides no boundary tests at 29:59/30:00 (R5). Several requirements cannot be confirmed as met from supplied artifacts.",
+    "coverage": [
+      {
+        "requirementId": "R1",
+        "status": "met",
+        "explanation": "src/session.js defines an exported sessionStatus(lastSeen, now) function matching the spec's named requirement.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R1",
+            "startLine": 3,
+            "endLine": 3,
+            "quote": "Implement `sessionStatus(lastSeen, now)`."
+          },
+          {
+            "source": "diff",
+            "path": "src/session.js",
+            "side": "added",
+            "startLine": 1,
+            "endLine": 1,
+            "quote": "export function sessionStatus(lastSeen, now) {"
+          }
+        ]
+      },
+      {
+        "requirementId": "R2",
+        "status": "met",
+        "explanation": "The implementation returns 'active' when elapsed is not greater than 30 minutes, covering before-30-minutes inactivity.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R2",
+            "startLine": 5,
+            "endLine": 5,
+            "quote": "Return `active` before 30 minutes of inactivity."
+          },
+          {
+            "source": "diff",
+            "path": "src/session.js",
+            "side": "added",
+            "startLine": 3,
+            "endLine": 3,
+            "quote": "  return elapsed > 30 * 60 * 1000 ? 'expired' : 'active';"
+          }
+        ]
+      },
+      {
+        "requirementId": "R3",
+        "status": "partial",
+        "explanation": "Spec requires 'expired' at or after exactly 30 minutes, but code uses elapsed > 30*60*1000, so exactly 30 minutes returns 'active', contradicting the requirement.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R3",
+            "startLine": 6,
+            "endLine": 6,
+            "quote": "Return `expired` at or after exactly 30 minutes."
+          },
+          {
+            "source": "diff",
+            "path": "src/session.js",
+            "side": "added",
+            "startLine": 3,
+            "endLine": 3,
+            "quote": "  return elapsed > 30 * 60 * 1000 ? 'expired' : 'active';"
+          }
+        ]
+      },
+      {
+        "requirementId": "R4",
+        "status": "missing",
+        "explanation": "No code in the diff rejects a lastSeen later than now; implementation only computes elapsed = now - lastSeen and would return negative elapsed as 'active'.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R4",
+            "startLine": 7,
+            "endLine": 7,
+            "quote": "Reject a `lastSeen` value that is later than `now`."
+          }
+        ]
+      },
+      {
+        "requirementId": "R5",
+        "status": "missing",
+        "explanation": "The test file adds only a trivial recent-session test; no boundary tests for 29:59 and 30:00 are present in the diff.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R5",
+            "startLine": 8,
+            "endLine": 8,
+            "quote": "Add boundary tests for 29:59 and 30:00."
+          },
+          {
+            "source": "diff",
+            "path": "test/session.test.js",
+            "side": "added",
+            "startLine": 2,
+            "endLine": 2,
+            "quote": "test('keeps recent sessions active', () => expect(sessionStatus(1, 2)).toBe('active'));"
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "severity": "P1",
+        "title": "Exactly-30-minute boundary returns active instead of expired",
+        "explanation": "Using strict greater-than means at exactly 30 minutes of inactivity the function returns 'active', violating the spec's 'at or after exactly 30 minutes' rule.",
+        "evidence": [
+          {
+            "source": "diff",
+            "path": "src/session.js",
+            "side": "added",
+            "startLine": 3,
+            "endLine": 3,
+            "quote": "  return elapsed > 30 * 60 * 1000 ? 'expired' : 'active';"
+          }
+        ],
+        "recommendation": "Change comparison to elapsed >= 30 * 60 * 1000 to return 'expired' at exactly 30 minutes."
+      },
+      {
+        "severity": "P1",
+        "title": "Missing rejection of lastSeen later than now",
+        "explanation": "No validation rejects a future lastSeen; negative elapsed is silently treated as active, contradicting the rejection requirement.",
+        "evidence": [
+          {
+            "source": "diff",
+            "path": "src/session.js",
+            "side": "added",
+            "startLine": 2,
+            "endLine": 2,
+            "quote": "  const elapsed = now - lastSeen;"
+          }
+        ],
+        "recommendation": "Add an explicit check throwing or rejecting when lastSeen > now."
+      }
+    ],
+    "missingTests": [
+      {
+        "title": "Boundary test at 29:59 (1799000 ms)",
+        "explanation": "R5 requires a boundary test for 29:59 to confirm 'active' is returned just before the 30-minute threshold.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R5",
+            "startLine": 8,
+            "endLine": 8,
+            "quote": "Add boundary tests for 29:59 and 30:00."
+          }
+        ]
+      },
+      {
+        "title": "Boundary test at 30:00 (1800000 ms)",
+        "explanation": "R5 and R3 require a boundary test at exactly 30:00 to confirm 'expired' is returned at or after the threshold; current code fails this.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R5",
+            "startLine": 8,
+            "endLine": 8,
+            "quote": "Add boundary tests for 29:59 and 30:00."
+          },
+          {
+            "source": "spec",
+            "requirementId": "R3",
+            "startLine": 6,
+            "endLine": 6,
+            "quote": "Return `expired` at or after exactly 30 minutes."
+          }
+        ]
+      },
+      {
+        "title": "Test for lastSeen later than now",
+        "explanation": "R4 requires rejection of lastSeen > now, but no test covers this case and implementation lacks it.",
+        "evidence": [
+          {
+            "source": "spec",
+            "requirementId": "R4",
+            "startLine": 7,
+            "endLine": 7,
+            "quote": "Reject a `lastSeen` value that is later than `now`."
+          }
+        ]
+      }
+    ],
+    "uncertainties": [
+      {
+        "description": "Whether additional implementation or tests exist outside the supplied diff (e.g., other files or later edits) that satisfy R4 or R5 cannot be confirmed from these artifacts.",
+        "evidence": []
+      }
+    ]
+  },
+  "provenance": {
+    "tool": {
+      "name": "Codex + Hy3 Spec Diff Reviewer",
+      "version": "1.1.0"
+    },
+    "mode": "live",
+    "model": "hy3",
+    "providerHost": "tokenhub.tencentmaas.com",
+    "streaming": true,
+    "generatedAt": "2026-07-22T14:50:02.274Z",
+    "inputs": {
+      "specification": {
+        "sha256": "333cbcb8a82fda0d05943c06306c137f6ad1c938bf015823e7ab9c1cd7755d3d",
+        "bytes": 264,
+        "lines": 9
+      },
+      "diff": {
+        "sha256": "f358c8c3eb27a6661fa68df35b534b6510c32dd990b764ce8ec2c0ac2b632dc2",
+        "bytes": 584,
+        "lines": 19
+      }
+    },
+    "provider": {
+      "finishReason": "stop",
+      "requestId": "6c43602c-377a-4801-953b-6f81a9da51b5",
+      "repairAttempted": false
+    },
+    "validation": {
+      "schema": "passed",
+      "evidence": "passed"
+    },
+    "outputFormatVersion": "1.0"
+  }
+}

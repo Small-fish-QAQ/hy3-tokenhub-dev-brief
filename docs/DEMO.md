@@ -4,7 +4,7 @@ Three pieces of demo media exist: the recorded current Live / Hy3 staged-browser
 
 ## 1. Current demo — recorded Live / Hy3 staged-browser review
 
-[`docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4`](assets/browser/codex-hy3-staged-browser-live-demo.mp4) is a 41-second recording of one real Live / Hy3 execution of the current workflow: staged Git change → browser inputs automatically populated → Hy3 semantic review → local schema validation → local evidence verification → Markdown/JSON report.
+[`docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4) is a 41.567-second recording of one real Live / Hy3 execution of the current workflow: staged Git change → browser inputs automatically populated → Hy3 semantic review → local schema validation → local evidence verification → Markdown/JSON report.
 
 The recording demonstrates:
 
@@ -17,6 +17,8 @@ The recording demonstrates:
 No API key, username, absolute path, browser-profile UI, or unrelated notification appears in the recording.
 
 Live output is a real model response, so exact met counts, finding severities, and wording can vary between live runs. The stable demonstrated facts are the ones listed above; fixed counts such as "2/5 met" or "two P1 findings" are guaranteed only by the deterministic offline fixture below.
+
+The retained current-engine CLI Live [Markdown report](evidence/live-report-2026-07-22.md), [structured JSON/provenance](evidence/live-report-2026-07-22.json), and [execution record](evidence/live-verification-2026-07-22.md) are a separate bounded run. They must not be presented as the report downloaded in this browser recording.
 
 ## 2. Deterministic Offline / Fake browser workflow (reproducible without a credential)
 
@@ -31,9 +33,9 @@ The deterministic sample produces exactly **NOT READY** with **2/5 met** (R1 and
 
 Real-Chrome captures of this offline console at 1366×768, 1440×900 (the README preview), and 1920×1080 are retained under [`docs/assets/browser/`](assets/browser/) as responsive validation evidence.
 
-## 3. Historical evidence — 31-second live CLI recording
+## 3. Historical evidence —31-second live CLI recording
 
-[`docs/assets/hy3-spec-to-diff-demo.mp4`](assets/hy3-spec-to-diff-demo.mp4) is real TokenHub CLI evidence recorded against an earlier revision of the core reviewer, before the browser, structured-schema, and evidence-verification upgrades. It is retained as historical evidence only and must not be presented as the current browser/schema workflow.
+[`docs/assets/hy3-spec-to-diff-demo.mp4`](https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer/blob/main/docs/assets/hy3-spec-to-diff-demo.mp4) is real TokenHub CLI evidence recorded against an earlier revision of the core reviewer, before the browser, structured-schema, and evidence-verification upgrades. It is retained as historical evidence only and must not be presented as the current browser/schema workflow.
 
 ## Reproducing the staged browser workflow
 

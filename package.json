@@ -10,6 +10,8 @@
     "lint": "node scripts/lint.js",
     "docs:check": "node scripts/check_docs.js",
     "build:browser": "node scripts/verify_web.js",
+    "evidence:verify": "node scripts/verify_evidence.js",
+    "package:smoke": "node scripts/package_smoke.js",
     "test": "node --test",
     "test:browser": "node --test test/browser.test.js",
     "test:browser:smoke": "node scripts/browser_smoke.js",

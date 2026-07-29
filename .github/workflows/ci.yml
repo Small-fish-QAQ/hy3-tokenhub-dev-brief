@@ -4,11 +4,17 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.os }} / Node.js ${{ matrix.node-version }}
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         node-version: [18.x, 24.x]
 
     steps:
@@ -32,6 +38,17 @@ jobs:
 
       - name: Verify browser bundle
         run: npm run build:browser
+
+      - name: Verify evidence manifests and media integrity
+        run: npm run evidence:verify
+
+      - name: Verify package contents
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24.x'
+        run: npm pack --dry-run
+
+      - name: Smoke-test the packed CLI
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24.x'
+        run: npm run package:smoke
 
       - name: Run tests
         run: npm test

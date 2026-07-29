@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "hash_algorithm": "sha256",
+  "classification_vocabulary": [
+    "primary",
+    "secondary",
+    "historical"
+  ],
+  "integrity_scope": {
+    "proves": [
+      "file identity",
+      "missing-file detection",
+      "accidental replacement detection",
+      "byte-for-byte integrity against this inventory"
+    ],
+    "does_not_prove": [
+      "that a screenshot or video represents a real provider call",
+      "that a model conclusion is semantically correct",
+      "that an artifact was captured at the date or under the conditions described",
+      "that PNG pixels or MP4 frames contain no credentials, private paths, personal data, or unintended content",
+      "that PNG ancillary chunks or MP4 container metadata contain no private data"
+    ]
+  },
+  "inspection": {
+    "path_format": "repository-relative POSIX paths with realpath containment",
+    "image_dimensions": "PNG IHDR parsed with the Node.js standard library",
+    "video_duration": "ISO Base Media File Format mvhd timescale and duration parsed with the Node.js standard library",
+    "textual_privacy_scan": "JSON and Markdown text only; no OCR, pixel inspection, or video-frame inspection",
+    "binary_privacy_review": "manual visual privacy review and separate metadata review required and not recorded as completed",
+    "optional_external_inspector": "not required"
+  },
+  "assets": [
+    {
+      "path": "docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4",
+      "associated_flow": "current staged-browser Live / Hy3 review",
+      "evidence_role": "current primary demo",
+      "status": "live_verified",
+      "file_type": "mp4",
+      "size_bytes": 9099922,
+      "sha256": "f172cb06d6bd46aac6dced9134de661210b60ee4621d38550be320404396d634",
+      "dimensions": null,
+      "duration_seconds": 41.567,
+      "classification": "primary"
+    },
+    {
+      "path": "docs/assets/browser/review-console-1366x768.png",
+      "associated_flow": "deterministic Offline / Fake browser review",
+      "evidence_role": "responsive browser capture at 1366x768",
+      "status": "offline_verified",
+      "file_type": "png",
+      "size_bytes": 283515,
+      "sha256": "65a468572c847256484425064c6bea842cfd1914b61b194b7fc8cac36f128ebe",
+      "dimensions": {
+        "width": 1366,
+        "height": 768
+      },
+      "duration_seconds": null,
+      "classification": "secondary"
+    },
+    {
+      "path": "docs/assets/browser/review-console-1440x900.png",
+      "associated_flow": "deterministic Offline / Fake browser review",
+      "evidence_role": "README preview and responsive browser capture at 1440x900",
+      "status": "offline_verified",
+      "file_type": "png",
+      "size_bytes": 350553,
+      "sha256": "93882d27ffad70c757074efb9cc247f32db3656a02f0c9c6422afba856c332bd",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "duration_seconds": null,
+      "classification": "secondary"
+    },
+    {
+      "path": "docs/assets/browser/review-console-1920x1080.png",
+      "associated_flow": "deterministic Offline / Fake browser review",
+      "evidence_role": "responsive browser capture at 1920x1080",
+      "status": "offline_verified",
+      "file_type": "png",
+      "size_bytes": 438123,
+      "sha256": "99ac088648c16c20f2dd7600c0c83ccd3ca4de73d8eb0d182f030b83edf3e73c",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "duration_seconds": null,
+      "classification": "secondary"
+    },
+    {
+      "path": "docs/assets/codex-workflow-generate.png",
+      "associated_flow": "earlier Codex staged-change implementation workflow",
+      "evidence_role": "local implementation and test summary; not proof of a Hy3 call",
+      "status": "configuration_only",
+      "file_type": "png",
+      "size_bytes": 439216,
+      "sha256": "b075233194c7f1d5d6bc58ebdd5d91b21d9d72b451467e9dc04bf3f24790b63b",
+      "dimensions": {
+        "width": 2048,
+        "height": 1031
+      },
+      "duration_seconds": null,
+      "classification": "historical"
+    },
+    {
+      "path": "docs/assets/codex-workflow-review.png",
+      "associated_flow": "earlier Codex staged-diff Live review",
+      "evidence_role": "terminal review summary associated with the preserved historical report",
+      "status": "live_verified",
+      "file_type": "png",
+      "size_bytes": 150748,
+      "sha256": "5b2dcb8c0b8e5c8c6a5372740944b73482dae5d3d610d9cb4db88575926b7c21",
+      "dimensions": {
+        "width": 1120,
+        "height": 498
+      },
+      "duration_seconds": null,
+      "classification": "historical"
+    },
+    {
+      "path": "docs/assets/hy3-spec-to-diff-demo.mp4",
+      "associated_flow": "earlier direct CLI Live review",
+      "evidence_role": "historical Live CLI demonstration",
+      "status": "live_verified",
+      "file_type": "mp4",
+      "size_bytes": 9785290,
+      "sha256": "12fa9ea22b6d2c91d5621f8c2d77f7ea234554e1fa0ea5f72872911ff9e128c8",
+      "dimensions": null,
+      "duration_seconds": 30.567,
+      "classification": "historical"
+    },
+    {
+      "path": "docs/evidence/live-report-2026-07-22.md",
+      "associated_flow": "bounded current-engine CLI Live verification",
+      "evidence_role": "human-readable validated Live report; separate from the current browser video run",
+      "status": "live_verified",
+      "file_type": "markdown",
+      "size_bytes": 4722,
+      "sha256": "3ec604e7838ac35fcd7fd0e5c1a2d62154c2eef5207a71707d9df4372e7b9c45",
+      "dimensions": null,
+      "duration_seconds": null,
+      "classification": "secondary"
+    },
+    {
+      "path": "docs/evidence/live-report-2026-07-22.json",
+      "associated_flow": "bounded current-engine CLI Live verification",
+      "evidence_role": "machine-readable validated Live report and provenance; separate from the current browser video run",
+      "status": "live_verified",
+      "file_type": "json",
+      "size_bytes": 8005,
+      "sha256": "e777ad7fd4b053b7bb51f4448e86ba34f997f890eb1bb2a41e3c07f4fb794b2e",
+      "dimensions": null,
+      "duration_seconds": null,
+      "classification": "secondary"
+    },
+    {
+      "path": "docs/evidence/live-verification-2026-07-22.md",
+      "associated_flow": "bounded current-engine CLI Live verification",
+      "evidence_role": "sanitized execution record and reproduction command",
+      "status": "live_verified",
+      "file_type": "markdown",
+      "size_bytes": 1960,
+      "sha256": "36a92144ea2087a397423c3fb16c2f862bcaa37e42f4129819e746e9b34dc85f",
+      "dimensions": null,
+      "duration_seconds": null,
+      "classification": "secondary"
+    },
+    {
+      "path": "docs/examples/sample-pr-readiness-report.md",
+      "associated_flow": "earlier Codex staged-diff Live workflow",
+      "evidence_role": "preserved historical human-readable Live report",
+      "status": "live_verified",
+      "file_type": "markdown",
+      "size_bytes": 5827,
+      "sha256": "ef11b775b0670fc3c9ca2133225e90a1460f11c7e78bbc7a83aba3ab71b1d282",
+      "dimensions": null,
+      "duration_seconds": null,
+      "classification": "historical"
+    }
+  ]
+}

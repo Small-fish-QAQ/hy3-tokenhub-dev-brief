@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "status_vocabulary": [
+    "live_verified",
+    "offline_verified",
+    "documented_not_executed",
+    "configuration_only",
+    "not_applicable",
+    "unknown"
+  ],
+  "repository": {
+    "name": "hy3-tokenhub-spec-diff-reviewer",
+    "url": "https://github.com/Small-fish-QAQ/hy3-tokenhub-spec-diff-reviewer",
+    "package_version": "1.1.0",
+    "node_support": ">=18"
+  },
+  "product": {
+    "forms": [
+      {
+        "id": "cli",
+        "display_name": "Report-oriented CLI",
+        "status": "live_verified",
+        "entry_points": [
+          "hy3_showcase.js",
+          "scripts/review_staged.js"
+        ],
+        "scope": "File, stdin, or staged-Git diff review with optional atomic Markdown and JSON output."
+      },
+      {
+        "id": "web_ui",
+        "display_name": "Interactive loopback Web UI",
+        "status": "live_verified",
+        "entry_points": [
+          "scripts/review_staged_web.js",
+          "lib/server.js",
+          "web/index.html"
+        ],
+        "scope": "Loopback-only browser review using the same validated review engine; the staged launcher preloads a repository-contained specification and fixed staged diff."
+      }
+    ],
+    "modes": [
+      {
+        "id": "live",
+        "display_name": "Live / Hy3",
+        "status": "live_verified",
+        "executed": true,
+        "model": "hy3",
+        "protocol": "OpenAI-compatible Chat Completions over HTTPS with SSE streaming by default",
+        "authentication": "Bearer token read from the server-side TOKENHUB_API_KEY environment variable",
+        "scope": "A bounded current-engine CLI run and a separate current staged-browser run are retained as evidence."
+      },
+      {
+        "id": "offline_fake",
+        "display_name": "Offline / Fake",
+        "status": "offline_verified",
+        "executed": true,
+        "model": "hy3-offline-fake",
+        "protocol": "Deterministic in-process provider with streaming-shaped and non-streaming paths",
+        "authentication": "not applicable",
+        "scope": "Six self-authored fixtures exercise the same preparation, schema, evidence, rendering, and publication pipeline without a provider request."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "file_input",
+        "status": "offline_verified",
+        "paths": [
+          "lib/diff_review.js",
+          "test/diff_review.test.js"
+        ]
+      },
+      {
+        "id": "stdin_input",
+        "status": "offline_verified",
+        "paths": [
+          "lib/diff_review.js",
+          "test/diff_review.test.js"
+        ]
+      },
+      {
+        "id": "staged_git_input",
+        "status": "offline_verified",
+        "paths": [
+          "lib/staged_web.js",
+          "test/staged_web.test.js"
+        ]
+      },
+      {
+        "id": "streaming_and_non_streaming",
+        "status": "offline_verified",
+        "paths": [
+          "lib/tokenhub.js",
+          "test/tokenhub.test.js",
+          "test/cli.test.js"
+        ]
+      },
+      {
+        "id": "timeouts_and_cancellation",
+        "status": "offline_verified",
+        "paths": [
+          "lib/tokenhub.js",
+          "test/reliability.test.js",
+          "test/browser.test.js"
+        ]
+      },
+      {
+        "id": "atomic_markdown_json_output",
+        "status": "offline_verified",
+        "paths": [
+          "lib/render.js",
+          "test/render.test.js"
+        ]
+      },
+      {
+        "id": "schema_and_evidence_validation",
+        "status": "offline_verified",
+        "paths": [
+          "lib/review_contract.js",
+          "lib/evidence.js",
+          "test/review_contract.test.js",
+          "test/evidence.test.js"
+        ]
+      },
+      {
+        "id": "bounded_single_repair",
+        "status": "offline_verified",
+        "paths": [
+          "lib/review_engine.js",
+          "test/review_engine.test.js"
+        ]
+      },
+      {
+        "id": "loopback_browser_security",
+        "status": "offline_verified",
+        "paths": [
+          "lib/server.js",
+          "lib/staged_web.js",
+          "test/browser.test.js",
+          "test/staged_web.test.js"
+        ]
+      }
+    ],
+    "endpoints": [
+      {
+        "provider": "Tencent Cloud TokenHub",
+        "region": "Guangzhou / China mainland",
+        "base_url": "https://tokenhub.tencentmaas.com/v1",
+        "status": "live_verified",
+        "executed": true
+      },
+      {
+        "provider": "Tencent Cloud TokenHub",
+        "region": "Singapore / global",
+        "base_url": "https://tokenhub-intl.tencentmaas.com/v1",
+        "status": "documented_not_executed",
+        "executed": false
+      }
+    ]
+  },
+  "evidence": {
+    "primary_demo": {
+      "status": "live_verified",
+      "path": "docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4",
+      "duration_seconds": 41.567,
+      "classification": "primary",
+      "scope": "Current staged-browser workflow with Live / Hy3 selected, a completed semantic review, and local schema/evidence validation.",
+      "relationship_to_live_report": "separate_run"
+    },
+    "live_report": {
+      "status": "live_verified",
+      "markdown_path": "docs/evidence/live-report-2026-07-22.md",
+      "json_path": "docs/evidence/live-report-2026-07-22.json",
+      "record_path": "docs/evidence/live-verification-2026-07-22.md",
+      "generated_at": "2026-07-22T14:50:02.274Z",
+      "mode": "live",
+      "model": "hy3",
+      "provider_host": "tokenhub.tencentmaas.com",
+      "schema_validation": "passed",
+      "evidence_validation": "passed",
+      "inputs": {
+        "specification": {
+          "sha256": "333cbcb8a82fda0d05943c06306c137f6ad1c938bf015823e7ab9c1cd7755d3d"
+        },
+        "diff": {
+          "sha256": "f358c8c3eb27a6661fa68df35b534b6510c32dd990b764ce8ec2c0ac2b632dc2"
+        }
+      },
+      "relationship_to_primary_demo": "separate_run"
+    },
+    "structured_output_sample": {
+      "status": "live_verified",
+      "path": "docs/evidence/live-report-2026-07-22.json",
+      "format_version": "1.0"
+    },
+    "tests": {
+      "status": "offline_verified",
+      "command": "npm test",
+      "tests_passed": 230,
+      "tests_total": 230,
+      "network_required": false
+    },
+    "offline_evaluation": {
+      "status": "offline_verified",
+      "command": "npm run eval:offline",
+      "corpus_cases": 6,
+      "checks_passed": 42,
+      "checks_total": 42,
+      "network_required": false
+    },
+    "ci": {
+      "status": "configuration_only",
+      "workflow_path": ".github/workflows/ci.yml",
+      "operating_systems": [
+        "ubuntu-latest",
+        "windows-latest"
+      ],
+      "node_versions": [
+        "18.x",
+        "24.x"
+      ],
+      "package_smoke": "npm pack --dry-run and npm run package:smoke on ubuntu-latest / Node 24.x",
+      "live_calls": false,
+      "browser_automation": false,
+      "coverage_threshold": "not applicable"
+    },
+    "security": {
+      "status": "offline_verified",
+      "scope": "Credential redaction, provider URL validation, loopback Host/origin restrictions, request-field allowlisting, path containment, cancellation, and prompt-injection boundaries are covered by local tests.",
+      "paths": [
+        "test/reliability.test.js",
+        "test/browser.test.js",
+        "test/staged_web.test.js",
+        "samples/offline/prompt-injection/spec.md"
+      ]
+    },
+    "remote_link_check": {
+      "status": "not_applicable",
+      "command": null,
+      "scope": "Remote availability is intentionally excluded from deterministic CI."
+    }
+  },
+  "verification": {
+    "status": "offline_verified",
+    "scope": "repository_checkout",
+    "command": "npm run evidence:verify",
+    "script_path": "scripts/verify_evidence.js",
+    "network_required": false,
+    "credential_required": false,
+    "media_manifest_path": "docs/evidence/media-integrity.json"
+  },
+  "tracked_paths": [
+    ".npmignore",
+    "package.json",
+    "README.md",
+    "docs/DEMO.md",
+    "docs/RELEASE_READINESS.md",
+    "docs/evidence/evidence-manifest.json",
+    "docs/evidence/media-integrity.json",
+    "docs/evidence/live-report-2026-07-22.md",
+    "docs/evidence/live-report-2026-07-22.json",
+    "docs/evidence/live-verification-2026-07-22.md",
+    "docs/assets/browser/codex-hy3-staged-browser-live-demo.mp4",
+    ".github/workflows/ci.yml",
+    "lib/evidence_manifest.js",
+    "scripts/package_smoke.js",
+    "scripts/verify_evidence.js",
+    "test/evidence_manifest.test.js",
+    "test/package_smoke.test.js"
+  ],
+  "limitations": [
+    "The retained Live runs were not re-executed during evidence hardening.",
+    "SHA-256 proves file identity and detects missing or changed bytes; it does not prove that a screenshot or video depicts a real provider call.",
+    "The current-engine CLI Live report is separate from the current staged-browser video run.",
+    "The Singapore endpoint is documented but was not executed in this repository.",
+    "Local schema and citation checks do not prove semantic correctness.",
+    "The deterministic corpus is regression evidence, not a general semantic benchmark.",
+    "The screenshot-producing real-Chrome smoke script remains manual because it overwrites tracked captures.",
+    "The repository_checkout verifier requires the complete source evidence archive; the npm package intentionally omits both large MP4 files and is not the complete archive.",
+    "Textual secret and private-path scanning does not inspect PNG pixels, PNG ancillary chunks, MP4 frames, or MP4 container metadata; binary artifacts require manual visual privacy review plus separate metadata review, and this manifest does not record either review as completed."
+  ]
+}
